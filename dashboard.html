@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard | Threat Intelligence</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#09090b',
+                        surface: '#18181b',
+                        surfaceHover: '#27272a',
+                        cyanGlow: '#06b6d4',
+                        crimsonAlert: '#e11d48',
+                        crimsonDim: '#881337'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Courier New', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #09090b; color: #e4e4e7; }
+        .glass-panel { background: rgba(24, 24, 27, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(39, 39, 42, 0.8); }
+        .neon-border-b { border-bottom: 1px solid rgba(6, 182, 212, 0.3); }
+        .text-glow { text-shadow: 0 0 10px rgba(6, 182, 212, 0.5); }
+        .alert-glow { box-shadow: 0 0 15px rgba(225, 29, 72, 0.15); border: 1px solid rgba(225, 29, 72, 0.3); }
+        .scroll-hidden::-webkit-scrollbar { width: 6px; }
+        .scroll-hidden::-webkit-scrollbar-track { background: transparent; }
+        .scroll-hidden::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+        
+        .radar-ping { position: relative; display: flex; justify-content: center; align-items: center; }
+        .radar-ping::before { content: ''; position: absolute; width: 100%; height: 100%; border-radius: 50%; background-color: #06b6d4; opacity: 0.7; animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite; }
+        @keyframes ping { 75%, 100% { transform: scale(2.5); opacity: 0; } }
+    </style>
+</head>
+<body class="antialiased min-h-screen">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        function ThreatRadar() {
+            const [stats, setStats] = useState({
+                total_intercepts: 0,
+                threat_distribution: {},
+                recent_alerts: []
+            });
+            const [status, setStatus] = useState("ESTABLISHING UPLINK...");
+            
+            // --- NEW: Tracks which alerts the CISO has acted upon ---
+            const [mitigatedAlerts, setMitigatedAlerts] = useState(new Set());
+
+            useEffect(() => {
+                const fetchStats = async () => {
+                    try {
+                        const response = await fetch('https://phishguard-u9m2.onrender.com/admin-stats');
+                        const data = await response.json();
+                        setStats(data);
+                        setStatus("SECURE UPLINK ACTIVE");
+                    } catch (error) {
+                        setStatus("UPLINK SEVERED - RETRYING");
+                    }
+                };
+
+                fetchStats();
+                const interval = setInterval(fetchStats, 2000);
+                return () => clearInterval(interval);
+            }, []);
+
+            // --- NEW: The SOAR Action Handler ---
+            // --- NEW: The SOAR Action Handler with API Trigger ---
+const handleAction = async (index, actionType, employeeId = null) => {
+    console.log(`Executing ${actionType} on alert ${index}`);
+
+    // If the CISO triggers the Nuke command, fire the API request to the backend
+    if (actionType === 'NUKE_SESSION' && employeeId) {
+        try {
+            await fetch('https://phishguard-u9m2.onrender.com/nuke-session', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ employee_id: employeeId })
+            });
+            console.log(`☢️ Nuke payload delivered for ${employeeId}`);
+        } catch (error) {
+            console.error("Failed to send Nuke signal", error);
+        }
+    }
+
+    // Visually resolve the alert on the dashboard
+    setMitigatedAlerts(prev => {
+        const newSet = new Set(prev);
+        newSet.add(index);
+        return newSet;
+    });
+};
+
+            return (
+                <div className="p-4 md:p-8 max-w-[1600px] mx-auto">
+                    {/* TOP NAVIGATION BAR */}
+                    <nav className="flex justify-between items-center mb-8 neon-border-b pb-4">
+                        <div className="flex items-center gap-4">
+                            <div className="w-8 h-8 rounded bg-surface flex items-center justify-center border border-cyanGlow/40">
+                                <svg className="w-5 h-5 text-cyanGlow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8V7a4 4 0 00-8 0v4h8z"></path></svg>
+                            </div>
+                            <div>
+                                <h1 className="text-2xl font-bold tracking-widest text-white uppercase">PhishGuard <span className="text-cyanGlow text-glow font-light">Nexus</span></h1>
+                                <p className="text-xs text-zinc-500 font-mono tracking-widest">Global Threat Intelligence Console</p>
+                            </div>
+                        </div>
+                        
+                        <div className="flex items-center gap-3 glass-panel px-4 py-2 rounded-full">
+                            <div className="radar-ping w-2 h-2 rounded-full bg-cyanGlow"></div>
+                            <span className="text-xs font-mono tracking-widest text-cyanGlow">{status}</span>
+                        </div>
+                    </nav>
+
+                    {/* KPI GRID */}
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                        <div className="glass-panel p-5 rounded-lg border-l-2 border-l-cyanGlow">
+                            <h3 className="text-xs text-zinc-400 font-mono tracking-wider mb-1">Endpoints Protected</h3>
+                            <p className="text-3xl font-light text-white">4,829</p>
+                            <p className="text-[10px] text-cyanGlow mt-2 font-mono uppercase">+12 deployed today</p>
+                        </div>
+                        <div className="glass-panel p-5 rounded-lg alert-glow border-l-2 border-l-crimsonAlert">
+                            <h3 className="text-xs text-zinc-400 font-mono tracking-wider mb-1">Threats Neutralized</h3>
+                            <p className="text-3xl font-bold text-crimsonAlert">{stats.total_intercepts}</p>
+                            <p className="text-[10px] text-crimsonAlert mt-2 font-mono uppercase">Across all network sectors</p>
+                        </div>
+                        <div className="glass-panel p-5 rounded-lg border-l-2 border-l-emerald-500">
+                            <h3 className="text-xs text-zinc-400 font-mono tracking-wider mb-1">Network Status</h3>
+                            <p className="text-3xl font-light text-emerald-400">NOMINAL</p>
+                            <p className="text-[10px] text-emerald-500 mt-2 font-mono uppercase">Zero-Trust Active</p>
+                        </div>
+                        <div className="glass-panel p-5 rounded-lg border-l-2 border-l-purple-500">
+                            <h3 className="text-xs text-zinc-400 font-mono tracking-wider mb-1">API Latency</h3>
+                            <p className="text-3xl font-light text-purple-400">12<span className="text-lg">ms</span></p>
+                            <p className="text-[10px] text-purple-500 mt-2 font-mono uppercase">Edge Compute Stable</p>
+                        </div>
+                    </div>
+
+                    {/* MAIN WORKSPACE */}
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 h-[600px]">
+                        
+                        {/* LEFT COLUMN: ANALYTICS */}
+                        <div className="flex flex-col gap-8">
+                            <div className="glass-panel rounded-lg p-6 flex-grow flex flex-col">
+                                <h2 className="text-sm font-mono text-zinc-300 mb-6 tracking-widest border-b border-zinc-800 pb-2 uppercase">Attack Vector Analysis</h2>
+                                <div className="flex-grow overflow-y-auto scroll-hidden pr-2">
+                                    {Object.keys(stats.threat_distribution).length === 0 ? (
+                                        <div className="h-full flex items-center justify-center">
+                                            <p className="text-zinc-600 font-mono text-xs text-center">AWAITING TELEMETRY<br/>_</p>
+                                        </div>
+                                    ) : (
+                                        Object.entries(stats.threat_distribution).map(([threat, count]) => {
+                                            const percentage = Math.min((count / stats.total_intercepts) * 100, 100);
+                                            return (
+                                                <div key={threat} className="mb-5">
+                                                    <div className="flex justify-between text-xs mb-2 font-mono">
+                                                        <span className="text-zinc-300 uppercase truncate pr-4">{threat.replace(/_/g, ' ')}</span>
+                                                        <span className="text-cyanGlow">{count}</span>
+                                                    </div>
+                                                    <div className="w-full bg-zinc-800 rounded-sm h-1.5 overflow-hidden">
+                                                        <div className="bg-gradient-to-r from-cyanGlow/50 to-cyanGlow h-full rounded-sm transition-all duration-500" style={{ width: `${percentage}%` }}></div>
+                                                    </div>
+                                                </div>
+                                            )
+                                        })
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* RIGHT COLUMN: LIVE LOGS WITH SOAR ACTIONS */}
+                        <div className="glass-panel rounded-lg lg:col-span-2 flex flex-col overflow-hidden relative">
+                            <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3N2Zz4=')] opacity-50 pointer-events-none"></div>
+                            
+                            <div className="p-6 border-b border-zinc-800 bg-surface/50 relative z-10 flex justify-between items-end">
+                                <div>
+                                    <h2 className="text-sm font-mono text-zinc-300 tracking-widest uppercase mb-1">Real-Time Threat Ledger</h2>
+                                    <p className="text-[10px] text-zinc-500 font-mono">Monitoring edge intercepts. Hover over row for SOAR controls.</p>
+                                </div>
+                                <div className="text-[10px] text-crimsonAlert font-mono animate-pulse border border-crimsonAlert/30 px-2 py-1 rounded bg-crimsonAlert/10">
+                                    LIVE FEED
+                                </div>
+                            </div>
+
+                            <div className="flex-grow overflow-auto scroll-hidden relative z-10 p-4">
+                                <table className="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr className="text-zinc-500 font-mono text-[10px] uppercase tracking-widest border-b border-zinc-800">
+                                            <th className="pb-3 px-4 font-normal">Time (UTC)</th>
+                                            <th className="pb-3 px-4 font-normal">Target Node</th>
+                                            <th className="pb-3 px-4 font-normal">Signature</th>
+                                            <th className="pb-3 px-4 font-normal">Vector URI</th>
+                                            <th className="pb-3 px-4 font-normal text-right">Active Response</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="text-sm font-mono">
+                                        {stats.recent_alerts.length === 0 ? (
+                                            <tr>
+                                                <td colSpan="5" className="text-center py-12 text-zinc-600 text-xs">NO INCIDENTS LOGGED IN CURRENT CYCLE</td>
+                                            </tr>
+                                        ) : (
+                                            stats.recent_alerts.map((alert, index) => {
+                                                const isResolved = mitigatedAlerts.has(index);
+                                                
+                                                return (
+                                                    <tr key={index} className={`border-b border-zinc-800/50 transition-all duration-300 group ${isResolved ? 'opacity-40 grayscale' : 'hover:bg-surfaceHover'}`}>
+    <td className="py-3 px-4 text-zinc-500 text-xs align-top pt-4">
+        {new Date(alert.timestamp).toLocaleTimeString([], {hour12:false, hour:'2-digit', minute:'2-digit', second:'2-digit'})}
+    </td>
+    
+    {/* UPGRADED: Target Node + Blast Radius Prediction */}
+    <td className="py-3 px-4 align-top pt-4">
+        <div className="text-cyanGlow text-xs group-hover:text-white transition-colors font-bold">
+            {alert.employee_id}
+        </div>
+        {alert.blast_radius && !isResolved && (
+            <div className="mt-1.5 inline-block bg-amber-500/10 border border-amber-500/30 text-amber-500 px-1.5 py-0.5 rounded text-[9px] tracking-wide leading-tight max-w-[220px]">
+                <span className="opacity-70 mr-1">⚠️ BLAST RADIUS:</span><br/>
+                {alert.blast_radius}
+            </div>
+        )}
+    </td>
+    
+    <td className="py-3 px-4 text-crimsonAlert text-xs font-semibold align-top pt-4">
+        {alert.threat_type.replace(/_/g, ' ')}
+    </td>
+    
+    <td className="py-3 px-4 text-zinc-400 text-xs truncate max-w-[200px] align-top pt-4" title={alert.malicious_indicator}>
+        {alert.malicious_indicator}
+    </td>
+    
+    {/* UPGRADED: The Action Column */}
+    <td className="py-3 px-4 text-right align-top pt-3">
+        {isResolved ? (
+            <span className="text-emerald-500 font-bold tracking-widest text-[10px] block mt-1">✅ NEUTRALIZED</span>
+        ) : (
+            <div className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity flex-wrap w-[200px] float-right">
+                <button 
+                    onClick={() => handleAction(index, 'ISOLATE_HOST')}
+                    className="bg-orange-500/10 hover:bg-orange-500/30 text-orange-500 border border-orange-500/40 px-2 py-1 rounded text-[9px] tracking-wider uppercase transition-colors"
+                >
+                    Isolate
+                </button>
+                <button 
+                    onClick={() => handleAction(index, 'GLOBAL_BLACKLIST')}
+                    className="bg-crimsonDim/30 hover:bg-crimsonAlert/40 text-crimsonAlert border border-crimsonAlert/50 px-2 py-1 rounded text-[9px] tracking-wider uppercase transition-colors"
+                >
+                    Blacklist
+                </button>
+                {/* NEW: AiTM Session Killer Button */}
+                <button 
+                    onClick={() => handleAction(index, 'NUKE_SESSION', alert.employee_id)}
+                    className="bg-red-600/20 hover:bg-red-500/40 text-red-500 border border-red-500/60 px-2 py-1 rounded text-[9px] tracking-wider uppercase font-bold w-full mt-1 transition-all"
+                >
+                    ☢️ NUKE SESSION COOKIES
+                </button>
+            </div>
+        )}
+    </td>
+</tr>
+                                                );
+                                            })
+                                        )}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<ThreatRadar />);
+    </script>
+</body>
+</html>

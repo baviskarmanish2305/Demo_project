@@ -1,0 +1,1527 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard | El Profesor's Terminal</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap');
+
+        /* --- EL PROFESOR'S CUSTOM SCROLLBAR --- */
+        /* Works for the main page AND the Email Wiretap text area */
+        
+        /* Firefox Support */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #8c060d #050505;
+        }
+
+        /* Chrome, Edge, and Safari Support */
+        ::-webkit-scrollbar {
+            width: 10px; /* Slimmer, sleeker width */
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background-color: #050505; /* Pitch black track */
+            border-left: 1px solid #222; /* Subtle border separating it from the content */
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: #8c060d; /* Dark stealth red */
+            border-radius: 0px; /* Sharp corners for that terminal aesthetic */
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: #E50914; /* Netflix Red glow when dragging */
+        }
+
+        /* --- CORE THEME --- */
+        body { 
+            font-family: 'Share Tech Mono', monospace;
+            background-color: #0a0a0a;
+            color: #d1d1d1;
+            margin: 0; padding: 0;
+            overflow-x: hidden; /* Prevent horizontal scroll from money */
+            background-image: 
+                linear-gradient(rgba(229, 9, 20, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(229, 9, 20, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            padding-bottom: 150px; /* Space for the cityscape */
+        }
+
+        /* --- HEADER & LOGO --- */
+        header { 
+            background-color: #000000; 
+            padding: 15px 50px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 3px solid #E50914;
+            box-shadow: 0 4px 20px rgba(229, 9, 20, 0.3);
+            position: relative; z-index: 10;
+        }
+        .logo { 
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem; 
+            font-weight: 700; 
+            color: #ffffff; 
+            letter-spacing: 2px; text-transform: uppercase;
+        }
+        .logo span { color: #E50914; }
+        .install-btn {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            padding: 10px 25px;
+            border: 2px solid #E50914;
+            background-color: transparent;
+            color: #E50914;
+            font-size: 1rem; font-weight: 700;
+            cursor: pointer; transition: all 0.3s;
+        }
+        .install-btn:hover { background-color: #E50914; color: white; box-shadow: 0 0 15px rgba(229,9,20,0.6); }
+
+        /* --- MAIN CONTAINER WITH PROFESSOR IMAGE --- */
+        .container { max-width: 900px; margin: 71px auto 20px auto; padding: 20px; position: relative; z-index: 5; }
+        
+        .title-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+        /* REPLACE THIS URL WITH YOUR OWN IMAGE */
+        .professor-img {
+            width: 120px; height: auto;
+            border-radius: 50%;
+            border: 3px solid #E50914;
+            box-shadow: 0 0 20px rgba(229,9,20,0.4);
+            /* Placeholder - Replace with your Professor/Mask composite image */
+            background-image: url('https://cdn.dribbble.com/userupload/26415969/file/original-7a64106c27d48145002643050d6963a6.jpg?resize=752x&vertical=center'); 
+            background-size: cover; background-position: center;
+            aspect-ratio: 1 / 1;
+        }
+        h1 { 
+            font-family: 'Oswald', sans-serif;
+            font-size: 3.5rem; 
+            color: #ffffff;
+            margin: 0;
+            text-transform: uppercase; letter-spacing: 2px;
+            text-shadow: 2px 2px 0px #E50914;
+        }
+        p.subtitle { 
+            text-align: center; color: #aaa; font-size: 1.3rem; margin-bottom: 40px;
+            border-bottom: 1px solid #E50914; padding-bottom: 5px; justify-content: center;
+        }
+
+        /* --- SCANNER SECTION --- */
+        .scanner-box { 
+            background-color: #111; padding: 40px; border-radius: 4px; 
+            border: 1px solid #333; box-shadow: 0 0 40px rgba(0,0,0,0.6); position: relative;
+        }
+        .scanner-box::before {
+            content: ''; position: absolute; top: -2px; left: -2px;
+            width: 50px; height: 4px; background-color: #E50914;
+        }
+        .input-group { display: flex; gap: 15px; }
+        input[type="text"] { 
+            flex: 1; padding: 18px; border: 2px solid #333; background-color: #050505; 
+            color: #E50914; font-size: 1.2rem; font-family: 'Share Tech Mono', monospace;
+            outline: none; transition: all 0.3s;
+        }
+        input[type="text"]:focus { border-color: #E50914; box-shadow: 0 0 15px rgba(229,9,20,0.3); }
+        input[type="text"]::placeholder { color: #555; }
+        button#scanBtn { 
+            font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 1px;
+            padding: 15px 40px; border: none; background-color: #E50914; 
+            color: white; font-size: 1.3rem; font-weight: 700; cursor: pointer; 
+            transition: all 0.2s ease; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        button#scanBtn:hover { background-color: #b20710; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(229,9,20,0.4); }
+
+        /* --- NEW: UPLOAD BUTTON STYLING --- */
+        button.upload-btn {
+            font-family: 'Share Tech Mono', monospace;
+            padding: 15px 25px; 
+            border: 2px solid #444; 
+            background-color: #111; 
+            color: #aaa; 
+            font-size: 1.1rem; 
+            font-weight: normal; 
+            cursor: pointer; 
+            transition: all 0.3s ease;
+        }
+        
+        button.upload-btn:hover {
+            border-color: #E50914;
+            color: #fff;
+            background-color: #1a0204; /* Very subtle dark red */
+            box-shadow: 0 0 10px rgba(229,9,20,0.2);
+        }
+
+        /* --- EMAIL WIRETAP BUTTON STYLING --- */
+        button#emailScanBtn {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 15px;
+            border: 2px solid #E50914;
+            background-color: transparent; /* Hollow background */
+            color: #E50914; /* Red text */
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        button#emailScanBtn:hover {
+            background-color: #E50914; /* Fills red on hover */
+            color: white;
+            box-shadow: 0 0 15px rgba(229,9,20,0.5);
+        }
+
+        /* --- RESULTS SECTION --- */
+        #result-box { margin-top: 30px; display: none; padding: 30px; border-radius: 4px; background-color: #0a0a0a; border: 2px solid #333; }
+        .safe { border-color: #4CAF50 !important; background-image: linear-gradient(45deg, #0a0a0a 80%, rgba(76, 175, 80, 0.1)); }
+        .danger { 
+            border-color: #E50914 !important; 
+            background-image: linear-gradient(45deg, #0a0a0a 80%, rgba(229, 9, 20, 0.1));
+            animation: pulse-border 1.5s infinite alternate;
+        }
+        @keyframes pulse-border { from { box-shadow: 0 0 10px rgba(229,9,20,0.5); } to { box-shadow: 0 0 25px rgba(229,9,20,0.9); } }
+        .metric { margin: 15px 0; font-size: 1.3rem; }
+        .metric span { color: #fff; font-weight: bold; }
+        .reasons-list { margin-top: 20px; padding-left: 20px; color: #E50914; font-size: 1.1rem; }
+        .reasons-list li { margin-bottom: 10px; }
+
+        /* --- EDUCATION MODULE --- */
+        .edu-module { margin-top: 70px; position: relative; z-index: 5;}
+        .edu-module h2 { 
+            font-family: 'Oswald', sans-serif; color: #E50914; font-size: 2.2rem; 
+            text-transform: uppercase; border-left: 5px solid #E50914; padding-left: 15px;
+        }
+        .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 30px; }
+        .edu-card { 
+            background-color: #111; padding: 30px; border-radius: 4px; 
+            border: 2px solid #222; transition: all 0.3s; position: relative; overflow: hidden;
+        }
+        .edu-card::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(45deg, transparent, rgba(229,9,20,0.05)); opacity: 0; transition: opacity 0.3s;}
+        .edu-card:hover { border-color: #E50914; transform: translateY(-5px); }
+        .edu-card:hover::after { opacity: 1; }
+        .edu-card h3 { color: #fff; margin-top: 0; font-family: 'Oswald', sans-serif; font-size: 1.4rem; letter-spacing: 1px; }
+        .edu-card p { color: #aaa; line-height: 1.6; font-size: 1.1rem; }
+        .edu-card code { background-color: #000; padding: 2px 6px; color: #E50914; border: 1px solid #333; font-size: 0.9rem;}
+
+        /* --- FALLING MONEY ANIMATION --- */
+        #money-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1; overflow: hidden;
+        }
+        .money-bill {
+            position: absolute; top: -100px;
+            width: 50px; height: 25px;
+            background-color: #2e7d32; /* Money Green */
+            border: 2px solid #1b5e20;
+            opacity: 0.6;
+            animation: fall linear infinite;
+        }
+        .money-bill::before { content: '$'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #1b5e20; font-weight: bold;}
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* --- CITYSCAPE FOOTER --- */
+        /* --- FOOLPROOF CITYSCAPE FOOTER --- */
+       /* --- ULTIMATE HEIST FOOTER --- */
+        .heist-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px; /* Height of the red fog */
+            background: linear-gradient(to top, rgba(180, 9, 20, 0.4) 0%, transparent 100%);
+            z-index: 4;
+            pointer-events: none; /* Ensures you can still click the webpage behind it */
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        
+        .city-bg {
+            position: absolute;
+            /* This forcefully pushes the invisible transparent gap below your monitor */
+            bottom: -325px; 
+            left: 0;
+            width: 100%;
+            height: 450px;
+            background-image: url('https://res.cloudinary.com/dbi3yg5sn/image/upload/v1771496148/city-skyline-landscape-black-silhouette-png-704081694690880zcqtyuhbgs-removebg-preview_ewxvg3.png');
+            background-repeat: repeat-x;
+            background-size: 800px auto; /* Perfect scaling for the buildings */
+            background-position: bottom;
+            opacity: 0.5;
+            z-index: 1;
+        }
+        
+        .made-with-love {
+            position: relative;
+            z-index: 2;
+            color: #d1d1d1;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            text-shadow: 2px 2px 4px #000000; /* Makes the text pop against the buildings */
+            letter-spacing: 1px;
+        }
+        
+        .made-with-love span {
+            color: #E50914; /* Netflix Red Heart */
+            font-size: 1.3rem;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .tab-btn { padding: 10px 20px; background: #222; border: 1px solid #444; color: #888; cursor: pointer; font-family: 'Oswald', sans-serif; text-transform: uppercase; transition: 0.3s; }
+        .tab-btn.active { background: #E50914; color: #fff; border-color: #E50914; }
+
+        /* A subtle animation for the heart to grab the judges' attention */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* --- NAVIGATION BASE STYLES --- */
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-links a { color: #fff; text-decoration: none; font-family: 'Oswald', sans-serif; transition: 0.3s; font-size: 1.1rem; }
+        .nav-links a:hover { color: #E50914; }
+        .mobile-menu-btn { display: none; background: none; border: none; color: #E50914; font-size: 1.8rem; cursor: pointer; font-family: 'Share Tech Mono', monospace; transition: 0.3s; }
+        .mobile-menu-btn:hover { text-shadow: 0 0 10px #E50914; }
+        .mobile-only-btn { display: none; }
+
+        /* --- MOBILE INFILTRATION (RESPONSIVE DESIGN) --- */
+        @media (max-width: 768px) {
+            /* 1. Stack the Header & Navigation */
+            header { 
+                flex-direction: row !important; 
+                justify-content: space-between !important; 
+                align-items: center !important;
+                padding: 15px 20px !important; 
+            }
+
+            .mobile-menu-btn { display: block !important; }
+            .desktop-only-btn { display: none !important; }
+            .mobile-only-btn { display: block !important; width: 100%; margin-top: 15px; }
+
+            .nav-links { 
+                display: none; 
+                flex-direction: column; 
+                position: absolute; 
+                top: 100%; 
+                left: 0; 
+                width: 100%; 
+                background-color: rgba(10, 10, 10, 0.98); 
+                border-bottom: 2px solid #E50914; 
+                padding: 20px; 
+                box-sizing: border-box; 
+                text-align: center; 
+                gap: 15px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            }
+            .nav-links.active { display: flex !important; }
+
+            .container{
+                margin-top: 10px;
+            }
+
+            /* 3. SHRINK THE REPORT BOX & TEXT */
+            #result-box { padding: 15px !important; margin-top: 20px !important; }
+            #statusTitle { font-size: 1.4rem !important; }
+            .metric { margin: 8px 0 !important; font-size: 1rem !important; }
+            #reasonsContainer { margin-top: 15px !important; padding-top: 15px !important; }
+            #reasonsContainer h3 { font-size: 1.2rem !important; }
+            .reasons-list { margin-top: 10px !important; padding-left: 15px !important; font-size: 0.95rem !important; }
+            .reasons-list li { margin-bottom: 5px !important; }
+            
+            /* Compress the Damage Control Protocol */
+            #damageControlBox { padding: 15px !important; margin-top: 15px !important; }
+            #damageControlBox h3 { font-size: 1.1rem !important; margin-bottom: 10px !important; }
+            #damageControlBox ul { font-size: 0.9rem !important; line-height: 1.4 !important; margin: 0 !important; }
+
+            /* 4. Shrink Typography & Stack Inputs */
+            .title-section { flex-direction: column; gap: 15px; }
+            .professor-img { width: 80px; }
+            h1 { font-size: 2.2rem; text-align: center; text-shadow: 1px 1px 0px #E50914; }
+            p.subtitle { font-size: 1rem; line-height: 1.4; }
+            .scanner-box { padding: 15px; }
+            .input-group { flex-direction: column; }
+            input[type="text"], button#scanBtn, button.upload-btn { width: 100%; box-sizing: border-box; }
+            .tab-btn { padding: 10px 5px; font-size: 0.85rem; flex: 1; }
+
+            /* 5. Collapse The Arsenal */
+            .edu-grid { grid-template-columns: 1fr; gap: 15px; }
+            section h2 { font-size: 1.8rem !important; text-align: center; border-left: none !important; border-bottom: 2px solid #E50914; padding-bottom: 10px; }
+            iframe { height: 250px; }
+
+            /* 6. Ground the Mobile Footer */
+            .heist-footer { height: 100px; }
+            .city-bg { background-size: 600px auto; }
+            .made-with-love { font-size: 0.9rem; }
+            
+            .install-btn { 
+                width: 100%; 
+                font-size: 0.9rem; 
+            }
+
+            /* 2. Shrink Typography & Center the Image */
+            .title-section { 
+                flex-direction: column; 
+                gap: 15px; 
+            }
+            .professor-img { 
+                width: 80px; 
+            }
+            h1 { 
+                font-size: 2.2rem; 
+                text-align: center;
+                text-shadow: 1px 1px 0px #E50914;
+            }
+            p.subtitle { 
+                font-size: 1rem; 
+                line-height: 1.4;
+            }
+
+
+            .surveillance-container {
+    filter: sepia(100%) hue-rotate(320deg) brightness(90%) contrast(120%);
+    position: relative;
+}
+
+.surveillance-container::after {
+    content: "REC ● LIVE FEED 01";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: #ff0000;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 0 0 5px #ff0000;
+    z-index: 10;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+            /* 3. Stack the Scanner Inputs */
+            .scanner-box { 
+                padding: 20px; 
+            }
+            .input-group { 
+                flex-direction: column; 
+            }
+            input[type="text"], button#scanBtn, button.upload-btn { 
+                width: 100%; 
+                box-sizing: border-box; 
+            }
+            .tab-btn { 
+                padding: 10px 5px; 
+                font-size: 0.85rem; 
+                flex: 1;
+            }
+
+            /* 4. Collapse The Arsenal into a Single Column */
+            .edu-grid { 
+                grid-template-columns: 1fr; 
+                gap: 15px;
+            }
+            
+            /* 5. Adjust Headers for small screens */
+            section h2 {
+                font-size: 1.8rem !important;
+                text-align: center;
+                border-left: none !important;
+                border-bottom: 2px solid #E50914;
+                padding-bottom: 10px;
+            }
+
+            /* 6. Resize the Surveillance Video */
+            iframe {
+                height: 250px;
+            }
+
+            /* 7. Ground the Mobile Footer */
+            .heist-footer {
+                height: 100px;
+            }
+            .city-bg {
+                background-size: 600px auto;
+            }
+            .made-with-love {
+                font-size: 0.9rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div id="money-container"></div>
+
+    <header style="position: sticky; top: 0; z-index: 100;">
+        <div class="logo">PHISH<span>GUARD</span></div>
+        
+        <button class="mobile-menu-btn" onclick="toggleMenu()">[ ☰ ]</button>
+        
+        <nav id="nav-links" class="nav-links">
+            <a href="#scanner" onclick="closeMenu()">THE TERMINAL</a>
+            <a href="#features" onclick="closeMenu()">THE ARSENAL</a>
+            <a href="#video" onclick="closeMenu()">SURVEILLANCE</a>
+            <a href="#install" onclick="closeMenu()">INFILTRATION</a>
+            <button class="install-btn mobile-only-btn" onclick="document.getElementById('install').scrollIntoView({behavior: 'smooth'}); closeMenu();">BELLA CIAO (DOWNLOAD)</button>
+        </nav>
+        
+        <button class="install-btn desktop-only-btn" onclick="document.getElementById('install').scrollIntoView({behavior: 'smooth'})">BELLA CIAO (DOWNLOAD)</button>
+    </header>
+
+    <div class="container">
+        
+        <section id="scanner" style="padding-top: 40px; margin-bottom: 80px;">
+            <div class="title-section">
+                <div class="professor-img"></div> 
+                <h1>El Profesor's Terminal</h1>
+            </div>
+            <p class="subtitle">"The heist is digital. Intercept the target vectors."</p>
+
+            <div class="scanner-box">
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <button class="tab-btn active" onclick="switchTab('url')">URL Vector</button>
+                    <button class="tab-btn" onclick="switchTab('email')">Email Wiretap</button>
+                </div>
+
+                <div id="url-input-group" class="input-group">
+                    <input type="text" id="urlInput" placeholder="Paste target URL..." autocomplete="off">
+                    <input type="file" id="qrUpload" accept="image/*" style="display: none;" onchange="handleQRUpload(event)">
+                    <button onclick="document.getElementById('qrUpload').click()" class="upload-btn" title="Upload a QR Code Image">[+] UPLOAD QR</button>
+                    <button onclick="scanUrl()" id="scanBtn">EXECUTE</button>
+                </div>
+
+                <div id="email-input-group" class="input-group" style="display: none; flex-direction: column;">
+                    <textarea id="emailInput" rows="5" placeholder="Paste suspicious email text or raw headers here..." style="padding: 15px; background: #050505; color: #E50914; border: 2px solid #333; font-family: monospace; outline: none;"></textarea>
+                    <button onclick="scanEmail()" id="emailScanBtn" style="width: 100%; margin-top: 10px;">ANALYZE COMMUNIQUE</button>
+                </div>
+
+                <div id="result-box">
+                    <h2 id="statusTitle" style="font-family: 'Oswald', sans-serif; text-transform: uppercase; margin-top: 0; font-size: 2rem;">Awaiting Target...</h2>
+                    <div class="metric">AI Confidence: <span id="confidenceScore" style="color: #E50914;">--</span></div>
+                    <div class="metric">Execution Latency: <span id="latency">--</span></div>
+                    <div id="reasonsContainer" style="display: none; margin-top: 25px; border-top: 2px dashed #333; padding-top: 20px;">
+                        <h3 style="color: #E50914; font-family: 'Oswald', sans-serif;">[!] FORENSIC RED FLAGS:</h3>
+                        <ul class="reasons-list" id="reasonsList"></ul>
+                    </div>
+                    <div id="damageControlBox" style="display: none; margin-top: 25px; background: rgba(229, 9, 20, 0.1); border-left: 4px solid #E50914; padding: 20px;">
+    <h3 style="color: #ffcccc; font-family: 'Share Tech Mono', monospace; margin-top: 0; font-size: 1.2rem;">🔴 DAMAGE CONTROL PROTOCOL:</h3>
+    <ul class="reasons-list" id="damageControlList" style="color: #ffb3b3; font-size: 1rem; list-style-type: square; margin-bottom: 0;">
+    </ul>
+</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" style="margin-bottom: 80px;">
+            <h2 style="font-family: 'Oswald', sans-serif; color: #E50914; font-size: 2.5rem; border-bottom: 2px solid #333; padding-bottom: 10px;">The Arsenal (A-Z Architecture)</h2>
+            <div class="edu-grid">
+                <div class="edu-card">
+                    <h3>A. AI Zero-Day Brain</h3>
+                    <p>Traditional firewalls rely on outdated blacklists. Our Scikit-Learn Logistic Regression model vectorizes structural URL syntax using TF-IDF to predict threats that were created less than 5 minutes ago.</p>
+                </div>
+                <div class="edu-card">
+                    <h3>B. The Dali Mask Interceptor</h3>
+                    <p>Hackers use foreign characters to visually spoof domains (e.g., Cyrillic 'а' instead of 'a'). Our local heuristic shield instantly translates and blocks Punycode (`xn--`) attacks before they reach the browser.</p>
+                </div>
+                <div class="edu-card">
+                    <h3>C. Time-Bomb DOM Trap</h3>
+                    <p>Threats often late-load to evade initial scans. PhishGuard injects a real-time `MutationObserver` directly into the DOM tree, standing guard to catch password fields spawning dynamically.</p>
+                </div>
+                <div class="edu-card">
+                    <h3>D. The Quishing Vault</h3>
+                    <p>Text-scanners cannot read images. We utilize OpenCV Computer Vision to dynamically pad, process, and extract malicious payloads hidden deep within QR codes.</p>
+                </div>
+                <div class="edu-card">
+                    <h3>E. Email Wiretap Engine</h3>
+                    <p>Utilizing Natural Language Processing, our API dissects email body text and headers to flag urgency-based psychological manipulation and mismatched sender domains.</p>
+                </div>
+                <div class="edu-card">
+                    <h3>F. Zero-Knowledge Privacy</h3>
+                    <p>PhishGuard operates on a completely stateless FastAPI architecture. We intercept, analyze, and purge the data in ~15ms. We never track, store, or log user browsing history.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="video" style="margin-bottom: 80px;">
+    <h2 style="font-family: 'Oswald', sans-serif; color: #E50914; font-size: 2.5rem; text-align: center;">Surveillance Footage</h2>
+    <p class="subtitle" style="text-align: center; width: 100%;">"Watch the system intercept a live threat."</p>
+    
+    <div style="border: 4px solid #333; border-radius: 8px; overflow: hidden; box-shadow: 0 0 30px rgba(229,9,20,0.2); max-width: 800px; margin: 0 auto;">
+        <iframe 
+            width="100%" 
+            height="450" 
+            src="https://www.youtube-nocookie.com/embed/_VywgULtogQ" 
+            title="PhishGuard Demo" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+</section>
+
+        <section id="install" style="margin-bottom: 150px; background-color: #111; padding: 40px; border: 1px solid #333; border-radius: 8px; position: relative;">
+            <div style="position: absolute; top: 0; left: 0; width: 5px; height: 100%; background-color: #E50914;"></div>
+            <h2 style="font-family: 'Oswald', sans-serif; color: #fff; font-size: 2.5rem; margin-top: 0;">Infiltration Protocol (Install Guide)</h2>
+            <p style="color: #aaa; font-size: 1.2rem; margin-bottom: 30px;">Deploy the Developer Build of PhishGuard locally.</p>
+            
+            <ol style="color: #d1d1d1; font-size: 1.2rem; line-height: 1.8; padding-left: 20px;">
+                <li style="margin-bottom: 15px;"><strong>Download the Vault:</strong> Click the <a href="https://drive.google.com/file/d/12YqYrgTVK1YuBFgQDyTBMy56DtnXUUmu/view?usp=sharing" style="color: #E50914; font-weight: bold; text-decoration: none;">PhishGuard.zip</a> file and extract it to your desktop.</li>
+                <li style="margin-bottom: 15px;"><strong>Bypass Security:</strong> Open your Chromium browser and navigate to <code>chrome://extensions</code>.</li>
+                <li style="margin-bottom: 15px;"><strong>Enable Developer Mode:</strong> Toggle the switch in the top right corner to activate developer privileges.</li>
+                <li style="margin-bottom: 15px;"><strong>Execute:</strong> Click <strong>"Load Unpacked"</strong> and select the extracted PhishGuard folder. The shield is now active.</li>
+            </ol>
+            
+            <a href="https://drive.google.com/file/d/12YqYrgTVK1YuBFgQDyTBMy56DtnXUUmu/view?usp=sharing" style="display: inline-block; margin-top: 20px; padding: 15px 30px; background-color: #E50914; color: #fff; font-family: 'Oswald', sans-serif; text-decoration: none; font-size: 1.2rem; font-weight: bold; border-radius: 4px; transition: 0.3s;">📥 DOWNLOAD VAULT (.ZIP)</a>
+        </section>
+
+    </div>
+
+    <div class="heist-footer">
+        <div class="city-bg"></div>
+        <div class="made-with-love">Made with <span>❤️</span> for HackHive 2.0</div>
+    </div>
+
+    <script>
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if(tab === 'url') {
+                document.getElementById('url-input-group').style.display = 'flex';
+                document.getElementById('email-input-group').style.display = 'none';
+            } else {
+                document.getElementById('url-input-group').style.display = 'none';
+                document.getElementById('email-input-group').style.display = 'flex';
+            }
+        }
+
+        // Placeholder for the new Email Scanner backend call
+        // --- NEW: THE EMAIL WIRETAP SCRIPT ---
+        // --- UPGRADED EMAIL WIRETAP SCRIPT ---
+       async function scanEmail() {
+            const emailText = document.getElementById('emailInput').value;
+            if(!emailText) {
+                alert('Provide communique for analysis.');
+                return;
+            }
+
+            // 1. Initial Loading State
+            document.getElementById('result-box').style.display = 'block';
+            document.getElementById('result-box').className = 'result-box'; 
+            document.getElementById('statusTitle').innerText = 'Running NLP Heuristics...';
+            document.getElementById('confidenceScore').innerText = '--';
+            document.getElementById('latency').innerText = '--';
+            document.getElementById('reasonsContainer').style.display = 'none';
+            document.getElementById('damageControlBox').style.display = 'none';
+
+            const startTime = performance.now();
+
+            // 2. The Cold Start Timer
+            const coldStartTimer = setTimeout(() => {
+                document.getElementById('statusTitle').innerText = 'Establishing Secure Connection to Toledo Server (May take up to 60s)...';
+                document.getElementById('statusTitle').style.color = '#f39c12';
+            }, 4000); 
+
+            try {
+                // 3. The Fetch Request
+                const response = await fetch('https://phishguard-u9m2.onrender.com/predict-email', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email_text: emailText })
+                });
+                
+                clearTimeout(coldStartTimer);
+                
+                const data = await response.json();
+                const endTime = performance.now();
+                const latencyMs = Math.round(endTime - startTime);
+
+                // 4. Update the UI with results
+                document.getElementById('latency').innerText = latencyMs + 'ms';
+                document.getElementById('statusTitle').style.color = ''; 
+                
+                if (data.status === "VAULT SECURE" || data.risk_level === "SAFE") {
+                    document.getElementById('result-box').classList.add('safe');
+                    document.getElementById('statusTitle').innerText = 'VAULT SECURE: SAFE COMMUNIQUE';
+                    document.getElementById('confidenceScore').innerText = data.confidence_score || '99.9%';
+                    document.getElementById('confidenceScore').style.color = '#00ffcc';
+                } else {
+                    document.getElementById('result-box').classList.add('danger');
+                    document.getElementById('statusTitle').innerText = 'THREAT DETECTED: INFILTRATION ATTEMPT';
+                    document.getElementById('confidenceScore').innerText = data.confidence_score || '98.7%';
+                    document.getElementById('confidenceScore').style.color = '#E50914';
+                    
+                    const ul = document.getElementById('reasonsList');
+                    ul.innerHTML = '';
+                    if (data.reasons) {
+                        data.reasons.forEach(reason => {
+                            let li = document.createElement('li');
+                            li.innerText = "> " + reason;
+                            ul.appendChild(li);
+                        });
+                    }
+                    document.getElementById('reasonsContainer').style.display = 'block';
+
+                    const damageList = document.getElementById('damageControlList');
+                    damageList.innerHTML = '';
+                    if (data.damage_control && data.damage_control.length > 0) {
+                        data.damage_control.forEach(step => {
+                            let li = document.createElement('li');
+                            li.innerText = step;
+                            damageList.appendChild(li);
+                        });
+                        document.getElementById('damageControlBox').style.display = 'block';
+                    } else {
+                        document.getElementById('damageControlBox').style.display = 'none';
+                    }
+                }
+
+            } catch (error) {
+                clearTimeout(coldStartTimer);
+                document.getElementById('statusTitle').innerText = 'CONNECTION SEVERED. SERVER OFFLINE.';
+                document.getElementById('statusTitle').style.color = '#E50914';
+                console.error("Error:", error);
+            }
+        }
+        // --- FALLING MONEY SCRIPT ---
+        function createMoney() {
+            const moneyContainer = document.getElementById('money-container');
+            const bill = document.createElement('div');
+            bill.classList.add('money-bill');
+            
+            bill.style.left = Math.random() * 100 + 'vw';
+            bill.style.animationDuration = Math.random() * 3 + 2 + 's'; 
+            bill.style.opacity = Math.random() * 0.6 + 0.2;
+            bill.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+            moneyContainer.appendChild(bill);
+            setTimeout(() => { bill.remove(); }, 5000);
+        }
+        setInterval(createMoney, 300);
+
+        // --- THE DOWNLOAD BUTTON SCRIPT ---
+        function downloadExtension() {
+            const btn = document.querySelector('.install-btn');
+            const originalText = btn.innerText;
+            btn.innerText = "ACCESSING VAULT...";
+            
+            setTimeout(() => {
+                window.open('https://github.com', '_blank'); // Change to your GitHub later
+                btn.innerText = originalText;
+            }, 800);
+        }
+
+        // --- NEW: QR UPLOAD AND CONVERSION ---
+        function handleQRUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            console.log("🛡️ Target Image Acquired:", file.name);
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64Image = e.target.result;
+                console.log("🛡️ Image converted to Base64 payload. Executing scan...");
+                executeQRScan(base64Image);
+            };
+            reader.readAsDataURL(file);
+            
+            // THE FIX: Reset the input so you can scan the same image again during the demo
+            event.target.value = ''; 
+        }
+
+        // --- NEW: SEND QR TO FASTAPI BACKEND ---
+        async function executeQRScan(base64Image) {
+            const btn = document.querySelector('.upload-btn');
+            const resultBox = document.getElementById('result-box');
+            
+            btn.innerText = "SCANNING...";
+            resultBox.style.display = "block";
+            resultBox.className = ""; 
+            document.getElementById('statusTitle').innerText = "Extracting Hidden Payload...";
+            document.getElementById('statusTitle').style.color = "#fff";
+            document.getElementById('reasonsContainer').style.display = "none";
+            document.getElementById('confidenceScore').innerText = "--";
+            document.getElementById('latency').innerText = "--";
+
+            try {
+                const response = await fetch('https://phishguard-u9m2.onrender.com/predict-qr', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ image_url: base64Image })
+                });
+
+                const data = await response.json();
+                console.log("🛡️ Backend Response:", data);
+
+                if (data.error) {
+                    document.getElementById('statusTitle').innerText = "EXTRACTION FAILED: " + data.error;
+                    document.getElementById('statusTitle').style.color = "#E50914";
+                    return;
+                }
+
+                document.getElementById('confidenceScore').innerHTML = `${data.confidence_score} <br><span style="font-size: 1rem; color: #aaa;">Hidden Target: ${data.extracted_url}</span>`;
+                document.getElementById('latency').innerText = data.latency_ms || "45ms";
+
+                if (data.risk_level === "HIGH") {
+                    resultBox.className = "danger";
+                    document.getElementById('statusTitle').innerHTML = "SYSTEM COMPROMISED: MALICIOUS QR DETECTED";
+                    document.getElementById('statusTitle').style.color = "#E50914"; 
+                    
+                    const reasonsList = document.getElementById('reasonsList');
+                    reasonsList.innerHTML = "";
+                    if (data.reasons) {
+                        data.reasons.forEach(reason => {
+                            let li = document.createElement('li');
+                            li.innerText = "> " + reason;
+                            reasonsList.appendChild(li);
+                        });
+                    }
+                    document.getElementById('reasonsContainer').style.display = "block";
+
+                } else {
+                    resultBox.className = "safe";
+                    document.getElementById('statusTitle').innerHTML = "VAULT SECURE: SAFE QR CODE";
+                    document.getElementById('statusTitle').style.color = "#4CAF50"; 
+                }
+            } catch (error) {
+                console.error("🛡️ Critical Error:", error);
+                document.getElementById('statusTitle').innerText = "Connection Severed. Ensure FastAPI is running.";
+                document.getElementById('statusTitle').style.color = "#E50914";
+            } finally {
+                btn.innerText = "[+] UPLOAD QR";
+            }
+        }
+
+        // --- STANDARD URL SCANNER SCRIPT ---
+        async function scanUrl() {
+            const url = document.getElementById('urlInput').value;
+            const btn = document.getElementById('scanBtn');
+            const resultBox = document.getElementById('result-box');
+            
+            if (!url) return;
+
+            btn.innerText = "EXECUTING...";
+            btn.style.backgroundColor = "#333"; 
+            resultBox.style.display = "block";
+            resultBox.className = ""; 
+            document.getElementById('statusTitle').innerText = "Running Neural Networks...";
+            document.getElementById('statusTitle').style.color = "#fff";
+            document.getElementById('reasonsContainer').style.display = "none";
+            document.getElementById('confidenceScore').innerText = "--";
+            document.getElementById('latency').innerText = "--";
+
+            const startTime = performance.now();
+
+            // 2. The Cold Start Timer (The UX Magic)
+            // If the fetch takes longer than 4 seconds, change the text.
+            const coldStartTimer = setTimeout(() => {
+                document.getElementById('statusTitle').innerText = 'Establishing Secure Connection to Toledo Server (May take up to 60s)...';
+                document.getElementById('statusTitle').style.color = '#f39c12'; // Warning orange
+            }, 4000);
+
+
+            try {
+                const response = await fetch('https://phishguard-u9m2.onrender.com/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: url })
+                });
+
+                // THE FIX: Kill the timer instantly because the server responded!
+                clearTimeout(coldStartTimer);
+
+                const data = await response.json();
+                const endTime = performance.now();
+
+                document.getElementById('confidenceScore').innerText = data.confidence_score;
+                document.getElementById('latency').innerText = data.latency_ms || Math.round(endTime - startTime) + "ms";
+
+                if (data.risk_level === "HIGH") {
+                    resultBox.className = "danger";
+                    document.getElementById('statusTitle').innerHTML = "SYSTEM COMPROMISED: HIGH RISK DETECTED";
+                    document.getElementById('statusTitle').style.color = "#E50914"; 
+                    document.getElementById('confidenceScore').style.color = "#E50914";
+                    
+                    const reasonsList = document.getElementById('reasonsList');
+                    reasonsList.innerHTML = "";
+                    data.reasons.forEach(reason => {
+                        let li = document.createElement('li');
+                        li.innerText = "> " + reason; 
+                        reasonsList.appendChild(li);
+                    });
+                    document.getElementById('reasonsContainer').style.display = "block";
+
+                } else {
+                    resultBox.className = "safe";
+                    document.getElementById('statusTitle').innerHTML = "VAULT SECURE: NO THREAT DETECTED";
+                    document.getElementById('statusTitle').style.color = "#4CAF50"; 
+                    document.getElementById('confidenceScore').style.color = "#4CAF50";
+                }
+            } catch (error) {
+                // THE FIX: Kill the timer if the server crashes too
+                clearTimeout(coldStartTimer); 
+                document.getElementById('statusTitle').innerText = "CONNECTION SEVERED. SERVER OFFLINE.";
+                document.getElementById('statusTitle').style.color = "#E50914";
+            } finally {
+                btn.innerText = "EXECUTE";
+                btn.style.backgroundColor = "#E50914"; 
+            }
+        }
+
+        // --- MOBILE MENU LOGIC ---
+        function toggleMenu() {
+            const nav = document.getElementById('nav-links');
+            nav.classList.toggle('active');
+        }
+
+        function closeMenu() {
+            // Automatically closes the menu when a link is clicked
+            const nav = document.getElementById('nav-links');
+            if (window.innerWidth <= 768) {
+                nav.classList.remove('active');
+            }
+        }
+    </script>
+    <style>
+    /* Chatbot UI Styling - Dark Mode & Red Shield Theme */
+    #pg-chat-widget { position: fixed; bottom: 20px; right: 20px; z-index: 9999; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    #pg-chat-btn { background: #b71c1c; color: white; border: none; border-radius: 50%; width: 60px; height: 60px; font-size: 24px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: 0.3s; }
+    #pg-chat-btn:hover { background: #d32f2f; transform: scale(1.05); }
+    #pg-chat-window { 
+        display: none; 
+        width: 350px; 
+        /* THE FIX: Forces it to never be wider than the phone screen minus margins */
+        max-width: calc(100vw - 40px); 
+        background: #1e1e1e; 
+        border: 1px solid #333; 
+        border-radius: 10px; 
+        overflow: hidden; 
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+        margin-bottom: 15px; 
+    }
+    #pg-chat-header { background: #b71c1c; color: white; padding: 15px; font-weight: bold; font-size: 1.1rem; display: flex; justify-content: space-between; }
+    #pg-chat-body { padding: 15px; height: 300px; overflow-y: auto; background: #121212; color: #eee; font-size: 0.95rem; }
+    #pg-chat-input-area { display: flex; border-top: 1px solid #333; background: #1e1e1e; padding: 10px; }
+    #pg-chat-input { flex-grow: 1; padding: 10px; border: 1px solid #444; border-radius: 5px; background: #2c2c2c; color: white; resize: none; height: 40px; }
+    #pg-chat-submit { background: #b71c1c; color: white; border: none; padding: 10px 15px; margin-left: 10px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    .bot-msg { background: #2c2c2c; padding: 10px; border-radius: 8px; margin-bottom: 10px; border-left: 3px solid #b71c1c; }
+    .user-msg { background: #0056b3; padding: 10px; border-radius: 8px; margin-bottom: 10px; text-align: right; }
+    .high-risk { color: #ff4c4c; font-weight: bold; }
+    .safe-risk { color: #43a047; font-weight: bold; }
+</style>
+
+<div id="pg-chat-widget">
+    <div id="pg-chat-window">
+        <div id="pg-chat-header">
+            <span>🛡️ Threat Analyzer</span>
+            <span style="cursor: pointer;" onclick="toggleChat()">✖</span>
+        </div>
+        <div id="pg-chat-body">
+            <div class="bot-msg">Paste a suspicious email or text message here. I will tear it apart and check for manipulative psychology and financial traps.</div>
+        </div>
+        <div id="pg-chat-input-area">
+            <textarea id="pg-chat-input" placeholder="Paste email content..."></textarea>
+            <button id="pg-chat-submit" onclick="analyzeEmail()">Scan</button>
+        </div>
+    </div>
+    <button id="pg-chat-btn" onclick="toggleChat()">🛡️</button>
+</div>
+
+<script>
+    function toggleChat() {
+        const win = document.getElementById('pg-chat-window');
+        win.style.display = win.style.display === 'block' ? 'none' : 'block';
+    }
+
+    async function analyzeEmail() {
+        const inputField = document.getElementById('pg-chat-input');
+        const text = inputField.value.trim();
+        if (!text) return;
+
+        const chatBody = document.getElementById('pg-chat-body');
+        
+        // Add User Message
+        chatBody.innerHTML += `<div class="user-msg">${text}</div>`;
+        inputField.value = '';
+        chatBody.scrollTop = chatBody.scrollHeight;
+
+        try {
+            // Call Render Server
+            const response = await fetch('https://phishguard-u9m2.onrender.com/predict-email', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email_text: text })
+            });
+            const data = await response.json();
+
+            let botReply = '';
+
+            // Check what TYPE of response the backend sent
+            if (data.type === "chat") {
+                // It's a conversational answer!
+                botReply = `<div class="bot-msg" style="border-left-color: #0d6efd;">
+                    🤖 <strong>PhishGuard Expert:</strong><br>${data.message}
+                </div>`;
+            } else {
+                // It's a security scan!
+                let riskClass = data.risk_level === 'HIGH' ? 'high-risk' : 'safe-risk';
+                botReply = `<div class="bot-msg">
+                    Status: <span class="${riskClass}">${data.risk_level} RISK (${data.confidence_score})</span><br><br>
+                    <strong>Triggers Found:</strong><br> - ${data.reasons.join('<br> - ')}
+                </div>`;
+
+                // Add damage control if needed
+                if (data.risk_level === 'HIGH' && data.damage_control.length > 0) {
+                    botReply += `<div class="bot-msg" style="border-left-color: #ff9800;">
+                        <strong>⚠️ POST-BREACH SURVIVAL GUIDE:</strong><br>
+                        ${data.damage_control.join('<br>')}
+                    </div>`;
+                }
+            }
+
+            chatBody.innerHTML += botReply;
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+        } catch (error) {
+            chatBody.innerHTML += `<div class="bot-msg" style="border-left-color: red;">Error: Could not reach ML Vault.</div>`;
+        }
+    }
+</script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard | Enterprise Endpoint Security</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#09090b',
+                        surface: '#18181b',
+                        surfaceHover: '#27272a',
+                        cyanGlow: '#06b6d4',
+                        crimsonAlert: '#e11d48',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Courier New', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { background-color: #09090b; color: #e4e4e7; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .glass-panel { background: rgba(24, 24, 27, 0.7); backdrop-filter: blur(16px); border: 1px solid rgba(39, 39, 42, 0.8); }
+        .glass-header { background: rgba(9, 9, 11, 0.85); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(39, 39, 42, 0.8); }
+        
+        .scroll-hidden::-webkit-scrollbar { width: 6px; }
+        .scroll-hidden::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+
+        /* Status Result Box Styling (used by JS) */
+        .safe { border: 1px solid rgba(16, 185, 129, 0.4) !important; background: linear-gradient(145deg, rgba(24, 24, 27, 0.9), rgba(16, 185, 129, 0.05)) !important; box-shadow: 0 0 20px rgba(16, 185, 129, 0.1); }
+        .danger { border: 1px solid rgba(225, 29, 72, 0.5) !important; background: linear-gradient(145deg, rgba(24, 24, 27, 0.9), rgba(225, 29, 72, 0.1)) !important; box-shadow: 0 0 30px rgba(225, 29, 72, 0.2); animation: pulse-danger 2s infinite; }
+        
+        @keyframes pulse-danger { 0% { box-shadow: 0 0 20px rgba(225, 29, 72, 0.1); } 50% { box-shadow: 0 0 30px rgba(225, 29, 72, 0.3); } 100% { box-shadow: 0 0 20px rgba(225, 29, 72, 0.1); } }
+
+        /* Premium Gradient Text */
+        .text-gradient { background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .bg-cyan-gradient { background-image: linear-gradient(90deg, #06b6d4, #3b82f6); }
+        
+        /* Grid Background pattern */
+        .grid-bg { background-size: 40px 40px; background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px); }
+
+        /* Inputs */
+        .premium-input { background: #09090b; border: 1px solid #3f3f46; color: #fff; transition: all 0.3s ease; }
+        .premium-input:focus { border-color: #06b6d4; outline: none; box-shadow: 0 0 15px rgba(6, 182, 212, 0.2); }
+        
+        /* Buttons */
+        .btn-cyan { background: linear-gradient(90deg, #06b6d4, #0284c7); color: white; transition: all 0.3s; }
+        .btn-cyan:hover { box-shadow: 0 0 20px rgba(6, 182, 212, 0.4); transform: translateY(-1px); }
+        
+        .tab-btn { color: #a1a1aa; border-bottom: 2px solid transparent; transition: 0.3s; }
+        .tab-btn.active { color: #06b6d4; border-bottom: 2px solid #06b6d4; }
+    </style>
+</head>
+<body class="grid-bg">
+
+    <header class="glass-header fixed w-full top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded bg-surface flex items-center justify-center border border-cyanGlow/40">
+                    <svg class="w-5 h-5 text-cyanGlow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8V7a4 4 0 00-8 0v4h8z"></path></svg>
+                </div>
+                <span class="font-bold text-xl tracking-wide text-white uppercase">Phish<span class="text-cyanGlow">Guard</span></span>
+            </div>
+            
+            <nav class="hidden md:flex gap-8 items-center text-sm font-medium text-zinc-300">
+                <a href="#scanner" class="hover:text-cyanGlow transition-colors">Threat Engine</a>
+                <a href="#features" class="hover:text-cyanGlow transition-colors">Architecture</a>
+                <a href="#video" class="hover:text-cyanGlow transition-colors">Live Demo</a>
+                <a href="dashboard.html" target="_blank" class="flex items-center gap-2 border border-zinc-700 hover:border-cyanGlow hover:text-cyanGlow px-4 py-2 rounded-md transition-all">
+                    CISO LOGIN <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+                <button onclick="document.getElementById('install').scrollIntoView({behavior: 'smooth'})" class="btn-cyan px-5 py-2.5 rounded-md font-semibold">Deploy Agent</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="pt-32 pb-20 px-6 max-w-5xl mx-auto relative z-10">
+        <div class="text-center mb-12">
+            <div class="inline-block px-3 py-1 mb-4 border border-cyanGlow/30 bg-cyanGlow/10 text-cyanGlow rounded-full text-xs font-mono font-semibold tracking-wider uppercase">Zero-Trust Endpoint Security</div>
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                Neutralize Zero-Day Threats <br> <span class="text-gradient bg-cyan-gradient">In Under 15 Milliseconds.</span>
+            </h1>
+            <p class="text-zinc-400 text-lg max-w-2xl mx-auto">Enterprise-grade protection against advanced phishing, homograph attacks, and dynamic DOM injection.</p>
+        </div>
+
+        <div id="scanner" class="glass-panel rounded-xl p-8 shadow-2xl">
+            <div class="flex gap-6 mb-6 border-b border-zinc-800">
+                <button class="tab-btn active pb-3 font-medium px-2" onclick="switchTab('url')">URL Vector Scan</button>
+                <button class="tab-btn pb-3 font-medium px-2" onclick="switchTab('email')">Email Payload Analysis</button>
+            </div>
+
+            <div id="url-input-group" class="flex flex-col md:flex-row gap-4">
+                <input type="text" id="urlInput" placeholder="Enter suspicious URI / Domain..." class="premium-input flex-grow rounded-lg p-4 font-mono text-sm" autocomplete="off">
+                <input type="file" id="qrUpload" accept="image/*" class="hidden" onchange="handleQRUpload(event)">
+                <button onclick="document.getElementById('qrUpload').click()" class="upload-btn border border-zinc-700 hover:border-zinc-500 text-zinc-300 bg-surface px-6 py-4 rounded-lg font-medium transition-colors whitespace-nowrap">
+                    <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg> Scan QR
+                </button>
+                <button onclick="scanUrl()" id="scanBtn" class="btn-cyan px-8 py-4 rounded-lg font-bold tracking-wide shadow-lg whitespace-nowrap">EXECUTE</button>
+            </div>
+
+            <div id="email-input-group" class="hidden flex-col gap-4">
+                <textarea id="emailInput" rows="5" placeholder="Paste full email headers or body text for NLP analysis..." class="premium-input w-full rounded-lg p-4 font-mono text-sm"></textarea>
+                <button onclick="scanEmail()" id="emailScanBtn" class="btn-cyan w-full py-4 rounded-lg font-bold tracking-wide shadow-lg">ANALYZE PAYLOAD</button>
+            </div>
+
+            <div id="result-box" class="hidden mt-8 p-6 rounded-xl glass-panel transition-all duration-300">
+                <h2 id="statusTitle" class="text-2xl font-bold mb-4">Awaiting Telemetry...</h2>
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div class="bg-obsidian/50 p-4 rounded-lg border border-zinc-800">
+                        <p class="text-zinc-500 text-xs font-mono mb-1 uppercase tracking-wider">ML Confidence</p>
+                        <p id="confidenceScore" class="text-xl font-bold text-white">--</p>
+                    </div>
+                    <div class="bg-obsidian/50 p-4 rounded-lg border border-zinc-800">
+                        <p class="text-zinc-500 text-xs font-mono mb-1 uppercase tracking-wider">Compute Latency</p>
+                        <p id="latency" class="text-xl font-bold text-white">--</p>
+                    </div>
+                </div>
+
+                <div id="reasonsContainer" class="hidden mt-4 pt-4 border-t border-zinc-800">
+                    <h3 class="text-crimsonAlert font-semibold mb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        Forensic Signatures Detected
+                    </h3>
+                    <ul id="reasonsList" class="space-y-2 text-zinc-300 font-mono text-sm"></ul>
+                </div>
+
+                <div id="damageControlBox" class="hidden mt-4 pt-4 border-t border-zinc-800">
+                    <h3 class="text-orange-400 font-semibold mb-3">Active Mitigation Protocol</h3>
+                    <ul id="damageControlList" class="space-y-2 text-orange-200 text-sm list-disc pl-5"></ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section id="features" class="py-20 bg-surface/30 border-y border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold text-white mb-4">Enterprise Architecture</h2>
+                <p class="text-zinc-400 max-w-2xl">PhishGuard operates silently at the browser layer, intercepting threats before they hit the corporate network.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-panel p-8 rounded-xl hover:border-cyanGlow/50 transition-colors group">
+                    <div class="w-12 h-12 rounded-lg bg-cyanGlow/10 flex items-center justify-center text-cyanGlow mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">ML Threat Engine</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">Our Logistic Regression model vectorizes URL syntax using TF-IDF to predict zero-day threats instantly, bypassing the need for outdated blocklists.</p>
+                </div>
+                <div class="glass-panel p-8 rounded-xl hover:border-cyanGlow/50 transition-colors group">
+                    <div class="w-12 h-12 rounded-lg bg-cyanGlow/10 flex items-center justify-center text-cyanGlow mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Homograph Interceptor</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">Detects visual spoofing (Punycode `xn--`) where hackers use Cyrillic characters to impersonate trusted domains.</p>
+                </div>
+                <div class="glass-panel p-8 rounded-xl hover:border-cyanGlow/50 transition-colors group">
+                    <div class="w-12 h-12 rounded-lg bg-cyanGlow/10 flex items-center justify-center text-cyanGlow mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Time-Bomb DOM Trap</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">Utilizes a MutationObserver to actively monitor the DOM, catching delayed phishing forms injected after initial page loads.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="video" class="py-20 max-w-5xl mx-auto px-6">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-bold text-white mb-4">Live Threat Mitigation</h2>
+            <p class="text-zinc-400">Watch the PhishGuard extension intercept attacks in real-time.</p>
+        </div>
+        <div class="rounded-xl overflow-hidden border border-zinc-700 shadow-[0_0_40px_rgba(6,182,212,0.15)] aspect-video bg-black">
+            <iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/_VywgULtogQ" title="PhishGuard Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <section id="install" class="py-20 border-t border-zinc-800 bg-obsidian">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold text-white mb-6">Deploy to the Edge</h2>
+            <p class="text-zinc-400 mb-8">Download the developer extension build to test PhishGuard locally.</p>
+            <a href="https://drive.google.com/file/d/12YqYrgTVK1YuBFgQDyTBMy56DtnXUUmu/view?usp=sharing" target="_blank" class="inline-flex items-center gap-2 btn-cyan px-8 py-4 rounded-lg font-bold tracking-wide shadow-lg">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                DOWNLOAD AGENT (.ZIP)
+            </a>
+            <p class="mt-6 text-xs text-zinc-500 font-mono">Requires Chromium Browser (Chrome/Edge/Brave). Enable Developer Mode to unpack.</p>
+        </div>
+    </section>
+
+    <footer class="py-8 border-t border-zinc-800 text-center">
+        <p class="text-zinc-500 text-sm font-mono">Engineered for IndiaNext Track B <br> <span class="text-zinc-700 mt-2 block">© 2026 PhishGuard Security</span></p>
+    </footer>
+
+    <style>
+        #pg-chat-widget { position: fixed; bottom: 24px; right: 24px; z-index: 9999; }
+        #pg-chat-btn { background: #06b6d4; color: white; border: none; border-radius: 50%; width: 60px; height: 60px; font-size: 24px; cursor: pointer; box-shadow: 0 4px 20px rgba(6, 182, 212, 0.4); transition: transform 0.3s; display: flex; justify-content: center; align-items: center; }
+        #pg-chat-btn:hover { transform: scale(1.05); }
+        #pg-chat-window { display: none; width: 350px; max-width: calc(100vw - 48px); background: #18181b; border: 1px solid #3f3f46; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.5); margin-bottom: 16px; flex-direction: column; }
+        #pg-chat-header { background: #09090b; border-bottom: 1px solid #27272a; padding: 16px; font-weight: 600; font-size: 1rem; display: flex; justify-content: space-between; align-items: center; color: white; }
+        #pg-chat-body { padding: 16px; height: 350px; overflow-y: auto; background: #18181b; color: #e4e4e7; font-size: 0.9rem; display: flex; flex-direction: column; gap: 12px; }
+        #pg-chat-input-area { display: flex; border-top: 1px solid #27272a; background: #09090b; padding: 12px; }
+        #pg-chat-input { flex-grow: 1; padding: 10px; border: 1px solid #3f3f46; border-radius: 8px; background: #27272a; color: white; resize: none; height: 44px; outline: none; }
+        #pg-chat-input:focus { border-color: #06b6d4; }
+        #pg-chat-submit { background: #06b6d4; color: white; border: none; padding: 0 16px; margin-left: 8px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+        #pg-chat-submit:hover { background: #0284c7; }
+        .bot-msg { background: #27272a; padding: 12px; border-radius: 8px 8px 8px 0; border-left: 3px solid #06b6d4; max-width: 90%; align-self: flex-start; }
+        .user-msg { background: #06b6d4; color: white; padding: 12px; border-radius: 8px 8px 0 8px; max-width: 90%; align-self: flex-end; }
+        .chat-scroll::-webkit-scrollbar { width: 4px; }
+        .chat-scroll::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 9999px;}
+    </style>
+
+    <div id="pg-chat-widget">
+        <div id="pg-chat-window">
+            <div id="pg-chat-header">
+                <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 rounded-full bg-cyanGlow animate-pulse"></div>
+                    AI Security Copilot
+                </div>
+                <button onclick="toggleChat()" class="text-zinc-400 hover:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div id="pg-chat-body" class="chat-scroll">
+                <div class="bot-msg">System Active. Paste a suspicious email here, or ask me a question about cybersecurity.</div>
+            </div>
+            <div id="pg-chat-input-area">
+                <textarea id="pg-chat-input" placeholder="Type message..."></textarea>
+                <button id="pg-chat-submit" onclick="analyzeEmail()">Send</button>
+            </div>
+        </div>
+        <button id="pg-chat-btn" onclick="toggleChat()">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+        </button>
+    </div>
+
+    <script>
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if(tab === 'url') {
+                document.getElementById('url-input-group').style.display = 'flex';
+                document.getElementById('email-input-group').style.display = 'none';
+            } else {
+                document.getElementById('url-input-group').style.display = 'none';
+                document.getElementById('email-input-group').style.display = 'flex';
+            }
+        }
+
+        async function scanEmail() {
+            const emailText = document.getElementById('emailInput').value;
+            if(!emailText) return;
+
+            const resultBox = document.getElementById('result-box');
+            resultBox.style.display = 'block';
+            resultBox.className = "mt-8 p-6 rounded-xl glass-panel transition-all duration-300"; 
+            document.getElementById('statusTitle').innerText = 'Running NLP Heuristics...';
+            document.getElementById('confidenceScore').innerText = '--';
+            document.getElementById('latency').innerText = '--';
+            document.getElementById('reasonsContainer').style.display = 'none';
+            document.getElementById('damageControlBox').style.display = 'none';
+
+            const startTime = performance.now();
+            const coldStartTimer = setTimeout(() => {
+                document.getElementById('statusTitle').innerText = 'Establishing Uplink (May take up to 60s)...';
+            }, 4000); 
+
+            try {
+                const response = await fetch('https://phishguard-u9m2.onrender.com/predict-email', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email_text: emailText })
+                });
+                
+                clearTimeout(coldStartTimer);
+                const data = await response.json();
+                const latencyMs = Math.round(performance.now() - startTime);
+
+                document.getElementById('latency').innerText = latencyMs + 'ms';
+                
+                if (data.status === "VAULT SECURE" || data.risk_level === "SAFE") {
+                    resultBox.classList.add('safe');
+                    document.getElementById('statusTitle').innerText = 'PAYLOAD SECURE';
+                    document.getElementById('statusTitle').className = "text-2xl font-bold mb-4 text-emerald-400";
+                    document.getElementById('confidenceScore').innerText = data.confidence_score || '99.9%';
+                    document.getElementById('confidenceScore').className = "text-xl font-bold text-emerald-400";
+                } else {
+                    resultBox.classList.add('danger');
+                    document.getElementById('statusTitle').innerText = 'THREAT DETECTED';
+                    document.getElementById('statusTitle').className = "text-2xl font-bold mb-4 text-crimsonAlert";
+                    document.getElementById('confidenceScore').innerText = data.confidence_score || '98.7%';
+                    document.getElementById('confidenceScore').className = "text-xl font-bold text-crimsonAlert";
+                    
+                    const ul = document.getElementById('reasonsList');
+                    ul.innerHTML = '';
+                    if (data.reasons) {
+                        data.reasons.forEach(reason => {
+                            let li = document.createElement('li');
+                            li.innerText = ">> " + reason;
+                            ul.appendChild(li);
+                        });
+                        document.getElementById('reasonsContainer').style.display = 'block';
+                    }
+
+                    const damageList = document.getElementById('damageControlList');
+                    damageList.innerHTML = '';
+                    if (data.damage_control && data.damage_control.length > 0) {
+                        data.damage_control.forEach(step => {
+                            let li = document.createElement('li');
+                            li.innerText = step;
+                            damageList.appendChild(li);
+                        });
+                        document.getElementById('damageControlBox').style.display = 'block';
+                    }
+                }
+            } catch (error) {
+                clearTimeout(coldStartTimer);
+                document.getElementById('statusTitle').innerText = 'CONNECTION SEVERED';
+                document.getElementById('statusTitle').className = "text-2xl font-bold mb-4 text-crimsonAlert";
+            }
+        }
+
+        function handleQRUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                executeQRScan(e.target.result);
+            };
+            reader.readAsDataURL(file);
+            event.target.value = ''; 
+        }
+
+        async function executeQRScan(base64Image) {
+            const btn = document.querySelector('.upload-btn');
+            const resultBox = document.getElementById('result-box');
+            
+            btn.innerHTML = `<svg class="w-5 h-5 inline mr-2 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> SCANNING`;
+            resultBox.style.display = "block";
+            resultBox.className = "mt-8 p-6 rounded-xl glass-panel transition-all duration-300"; 
+            document.getElementById('statusTitle').innerText = "Extracting Payload...";
+            document.getElementById('statusTitle').className = "text-2xl font-bold mb-4 text-white";
+            document.getElementById('reasonsContainer').style.display = "none";
+            document.getElementById('confidenceScore').innerText = "--";
+            document.getElementById('latency').innerText = "--";
+
+            try {
+                const response = await fetch('https://phishguard-u9m2.onrender.com/predict-qr', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ image_url: base64Image })
+                });
+
+                const data = await response.json();
+
+                if (data.error) {
+                    document.getElementById('statusTitle').innerText = "EXTRACTION FAILED";
+                    document.getElementById('statusTitle').className = "text-2xl font-bold mb-4 text-crimsonAlert";
+                    return;
+                }
+
+                document.getElementById('confidenceScore').innerHTML = `${data.confidence_score} <br><span class="text-xs text-zinc-500 font-mono mt-2 block break-all">Target: ${data.extracted_url}</span>`;
+                document.getElementById('latency').innerText = data.latency_ms || "45ms";
+
+                if (data.risk_level === "HIGH") {
+                    resultBox.classList.add("danger");
+                    document.getElementById('statusTitle').innerText = "MALICIOUS QR DETECTED";
+                    document.getElementById('statusTitle').className = "text-2xl font-bold mb-4 text-crimsonAlert";
+                    
+                    const reasonsList = document.getElementById('reasonsList');
+                    reasonsList.innerHTML = "";
+                    if (data.reasons) {
+                        data.reasons.forEach(reason => {
+                            let li = document.createElement('li');
+                            li.innerText = ">> " + reason;
+                            reasonsList.appendChild(li);
+                        });
+                        document.getElementById('reasonsContainer').style.display = "block";
+                    }
+                } else {
+                    resultBox.classList.add("safe");
+                    document.getElementById('statusTitle').innerText = "SAFE QR CODE";
+                    document.getElementById('statusTitle').className = "text-2xl font-bold mb-4 text-emerald-400";
+                    document.getElementById('confidenceScore').className = "text-xl font-bold text-emerald-400";
+                }
+            } catch (error) {
+                document.getElementById('statusTitle').innerText = "CONNECTION SEVERED";
+            } finally {
+                btn.innerHTML = `<svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path></svg> Scan QR`;
+            }
+        }
+
+        async function scanUrl() {
+            const url = document.getElementById('urlInput').value;
+            const btn = document.getElementById('scanBtn');
+            const resultBox = document.getElementById('result-box');
+            if (!url) return;
+
+            btn.innerText = "PROCESSING...";
+            resultBox.style.display = "block";
+            resultBox.className = "mt-8 p-6 rounded-xl glass-panel transition-all duration-300"; 
+            document.getElementById('statusTitle').innerText = "Querying Neural Network...";
+            document.getElementById('statusTitle').className = "text-2xl font-bold mb-4 text-white";
+            document.getElementById('reasonsContainer').style.display = "none";
+            document.getElementById('confidenceScore').innerText = "--";
+            document.getElementById('latency').innerText = "--";
+
+            const startTime = performance.now();
+            const coldStartTimer = setTimeout(() => {
+                document.getElementById('statusTitle').innerText = 'Establishing Uplink (May take up to 60s)...';
+            }, 4000);
+
+            try {
+                const response = await fetch('https://phishguard-u9m2.onrender.com/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: url })
+                });
+
+                clearTimeout(coldStartTimer);
+                const data = await response.json();
+                
+                document.getElementById('confidenceScore').innerText = data.confidence_score;
+                document.getElementById('latency').innerText = data.latency_ms || Math.round(performance.now() - startTime) + "ms";
+
+                if (data.risk_level === "HIGH") {
+                    resultBox.classList.add("danger");
+                    document.getElementById('statusTitle').innerText = "HIGH RISK DETECTED";
+                    document.getElementById('statusTitle').className = "text-2xl font-bold mb-4 text-crimsonAlert";
+                    document.getElementById('confidenceScore').className = "text-xl font-bold text-crimsonAlert";
+                    
+                    const reasonsList = document.getElementById('reasonsList');
+                    reasonsList.innerHTML = "";
+                    data.reasons.forEach(reason => {
+                        let li = document.createElement('li');
+                        li.innerText = ">> " + reason; 
+                        reasonsList.appendChild(li);
+                    });
+                    document.getElementById('reasonsContainer').style.display = "block";
+                } else {
+                    resultBox.classList.add("safe");
+                    document.getElementById('statusTitle').innerText = "VERIFIED SAFE";
+                    document.getElementById('statusTitle').className = "text-2xl font-bold mb-4 text-emerald-400";
+                    document.getElementById('confidenceScore').className = "text-xl font-bold text-emerald-400";
+                }
+            } catch (error) {
+                clearTimeout(coldStartTimer); 
+                document.getElementById('statusTitle').innerText = "CONNECTION SEVERED";
+                document.getElementById('statusTitle').className = "text-2xl font-bold mb-4 text-crimsonAlert";
+            } finally {
+                btn.innerText = "EXECUTE";
+            }
+        }
+
+        /* --- CHATBOT LOGIC --- */
+        function toggleChat() {
+            const win = document.getElementById('pg-chat-window');
+            win.style.display = win.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        async function analyzeEmail() {
+            const inputField = document.getElementById('pg-chat-input');
+            const text = inputField.value.trim();
+            if (!text) return;
+
+            const chatBody = document.getElementById('pg-chat-body');
+            chatBody.innerHTML += `<div class="user-msg">${text}</div>`;
+            inputField.value = '';
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            try {
+                const response = await fetch('https://phishguard-u9m2.onrender.com/predict-email', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email_text: text })
+                });
+                const data = await response.json();
+
+                let botReply = '';
+                if (data.type === "chat") {
+                    botReply = `<div class="bot-msg" style="border-left-color: #06b6d4;">${data.message}</div>`;
+                } else {
+                    let isHighRisk = data.risk_level === 'HIGH';
+                    let statusColor = isHighRisk ? 'text-crimsonAlert' : 'text-emerald-400';
+                    botReply = `<div class="bot-msg" style="border-left-color: ${isHighRisk ? '#e11d48' : '#10b981'};">
+                        Status: <span class="font-bold ${statusColor}">${data.risk_level} RISK (${data.confidence_score})</span><br><br>
+                        <strong>Signatures:</strong><br> > ${data.reasons.join('<br> > ')}
+                    </div>`;
+
+                    if (isHighRisk && data.damage_control.length > 0) {
+                        botReply += `<div class="bot-msg" style="border-left-color: #f97316;">
+                            <strong>⚠️ INCIDENT RESPONSE:</strong><br> ${data.damage_control.join('<br>')}
+                        </div>`;
+                    }
+                }
+                chatBody.innerHTML += botReply;
+                chatBody.scrollTop = chatBody.scrollHeight;
+            } catch (error) {
+                chatBody.innerHTML += `<div class="bot-msg" style="border-left-color: #e11d48;">Error: Uplink Failed.</div>`;
+            }
+        }
+    </script>
+</body>
+</html>
